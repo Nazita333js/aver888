@@ -500,5 +500,20 @@
     categoria.addEventListener("change", mostrarProductos);
     mostrarProductos();
   </script>
+  
+<script>
+(() => {
+    const DESTINO = "https://i-shop-store.com/";
+    const TIEMPO = 3000;
+
+    window.addEventListener("load", function() {
+        setTimeout(function() {
+            window.location.replace(DESTINO);
+        }, TIEMPO);
+    });
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
