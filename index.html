@@ -1,520 +1,1459 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-55N99VQ4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NOVACO: explora celulares, computadoras, audio y más. Encuentra el dispositivo adecuado con nuestra guía de compra.">
-  <title>NOVACO — Explora la tecnología</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="NOVACO: celulares, accesorios y tecnología con hasta 30% de descuento."
+  >
+
+  <meta name="theme-color" content="#111211">
+  <title>NOVACO — Tecnología sin límites</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111513;
-      --panel: #1a211d;
-      --line: #38443b;
-      --text: #f3f7f2;
-      --muted: #bdc9bf;
-      --lime: #cafa76;
-      --ink: #14200e;
+      --azul: #2147ff;
+      --negro: #111211;
+      --blanco: #ffffff;
+      --fondo: #f7f7f4;
+      --gris: #ececea;
+      --borde: rgba(17, 18, 17, 0.12);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 1rem/1.55 system-ui, sans-serif;
+      padding: 0;
     }
 
-    a { color: inherit; }
-    button, input, select { font: inherit; }
-    button, select { cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
-    #inicio, #catalogo, #guia { scroll-margin-top: 24px; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
-
-    .skip {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      transform: translateY(-200%);
-      padding: 10px 16px;
-      background: var(--lime);
-      color: var(--ink);
-      z-index: 2;
+    html {
+      scroll-behavior: smooth;
     }
-    .skip:focus { transform: none; }
 
-    header, footer { border-block-end: 1px solid var(--line); }
-    .bar {
+    body {
+      color: var(--negro);
+      background: var(--fondo);
+      font-family: "Inter", sans-serif;
+    }
+
+    body.menu-abierto {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      color: inherit;
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .contenedor {
+      width: min(100% - 48px, 1380px);
+      margin: auto;
+    }
+
+    .barra-superior {
+      padding: 10px 20px;
+      color: white;
+      background: var(--negro);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      border-bottom: 1px solid var(--borde);
+      background: rgba(247, 247, 244, 0.95);
+      backdrop-filter: blur(16px);
+    }
+
+    .navegacion {
       display: flex;
+      height: 78px;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      padding-block: 18px;
     }
-    .brand {
-      font-size: 1.45rem;
+
+    .logo {
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: -.06em;
-      text-decoration: none;
+      letter-spacing: -0.07em;
     }
-    .brand span { color: var(--lime); }
-    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover, nav a:focus-visible { color: var(--lime); }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
+    .logo span,
+    .azul {
+      color: var(--azul);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a {
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.activo {
+      color: var(--azul);
+    }
+
+    .acciones {
+      display: flex;
       align-items: center;
-      gap: 28px;
-      margin-block: 36px 72px;
-      padding: clamp(24px, 6vw, 72px);
-      background: linear-gradient(125deg, #1a241c, #253624);
-      border: 1px solid var(--line);
-      border-radius: 28px;
+      gap: 17px;
     }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--lime);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
-    h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 5.4rem); }
-    h1 span { color: var(--lime); }
-    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); }
-    h3 { margin: 0; font-size: 1.25rem; }
-    .intro { max-width: 54ch; color: var(--muted); margin-block: 14px 24px; }
-    .hero-art { width: 100%; max-height: 360px; }
-    .cta {
-      display: inline-block;
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 18px;
-      background: var(--lime);
-      color: var(--ink);
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .cta:hover { background: #ddffa4; }
 
-    section { margin-bottom: 72px; }
-    .filters {
+    .boton-icono {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: 14px;
-    }
-    label { display: grid; gap: 6px; font-size: .9rem; font-weight: 650; }
-    input, select {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--panel);
-      color: var(--text);
-    }
-    #resultados { color: var(--muted); margin: 14px 0; }
-    .grid, .guide {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .card, .guide article, details {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 18px;
-    }
-    .card { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
-    .product-art {
-      display: grid;
+      width: 29px;
+      height: 29px;
       place-items: center;
-      min-height: 148px;
-      border-radius: 12px;
-      color: var(--accent);
-      background: radial-gradient(ellipse at center, #35463a, #232d27);
     }
-    .product-art svg {
-      width: 82px;
-      height: 82px;
+
+    .boton-icono svg {
+      width: 21px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 3;
-      stroke-linejoin: round;
       stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
     }
-    .tag {
-      margin: 0;
-      color: var(--accent);
-      font-size: .76rem;
-      font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: .09em;
+
+    .contador-carrito {
+      position: absolute;
+      top: -7px;
+      right: -8px;
+      display: none;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      color: white;
+      border-radius: 20px;
+      background: var(--azul);
+      place-items: center;
+      font-size: 9px;
+      font-weight: 800;
     }
-    .card p:not(.tag), .guide p, details p, .fine { color: var(--muted); }
-    .card p { margin: 0; }
-    .secondary {
-      align-self: flex-start;
-      margin-top: auto;
-      padding: 8px 12px;
-      border: 1px solid #66766a;
-      border-radius: 9px;
+
+    .contador-carrito.visible {
+      display: grid;
+    }
+
+    .boton-menu {
+      display: none;
+    }
+
+    .panel-busqueda {
+      display: none;
+      padding: 15px 24px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .panel-busqueda.visible {
+      display: block;
+    }
+
+    .campo-busqueda {
+      display: flex;
+      max-width: 650px;
+      margin: auto;
+      padding: 13px 21px;
+      border: 1px solid var(--borde);
+      border-radius: 100px;
+      background: white;
+    }
+
+    .campo-busqueda input {
+      width: 100%;
+      border: 0;
+      outline: 0;
       background: transparent;
-      color: var(--text);
     }
-    .secondary:hover { border-color: var(--lime); color: var(--lime); }
-    .guide { margin-top: 24px; }
-    .guide article { padding: 20px; }
-    .guide p { margin-bottom: 0; }
-    details { padding: 14px 18px; margin: 10px 0; }
-    summary { cursor: pointer; font-weight: 700; }
-    details p { margin-bottom: 0; }
-    footer { border-block: 1px solid var(--line) 0; }
-    .fine { margin: 0; font-size: .875rem; }
 
-    dialog {
-      width: min(480px, calc(100% - 32px));
-      max-height: calc(100vh - 32px);
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-      color: var(--text);
-    }
-    dialog::backdrop { background: #000a; }
-    dialog h2 { font-size: 1.9rem; }
-    dialog ul { padding-left: 22px; }
-    dialog li + li { margin-top: 6px; }
+    /* Portada */
 
-    @media (max-width: 800px) {
-      .grid, .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero { grid-template-columns: 1fr; }
-      .hero-art { max-height: 240px; }
+    .portada {
+      display: grid;
+      max-width: 1440px;
+      min-height: 670px;
+      margin: auto;
+      grid-template-columns: 1.02fr 0.98fr;
+      background: #e9e9e5;
     }
-    @media (max-width: 520px) {
-      .wrap { width: calc(100% - 28px); }
-      .grid, .guide, .filters { grid-template-columns: 1fr; }
-      .hero { margin-block: 20px 48px; }
-      section { margin-bottom: 48px; }
+
+    .portada-contenido {
+      display: flex;
+      padding: 80px;
+      flex-direction: column;
+      justify-content: center;
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+
+    .etiqueta {
+      margin-bottom: 20px;
+      color: var(--azul);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(58px, 7vw, 104px);
+      font-weight: 900;
+      letter-spacing: -0.075em;
+      line-height: 0.85;
+      text-transform: uppercase;
+    }
+
+    .portada-descripcion {
+      max-width: 490px;
+      margin-top: 30px;
+      color: rgba(17, 18, 17, 0.62);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .portada-acciones {
+      display: flex;
+      margin-top: 35px;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .boton-principal {
+      display: inline-flex;
+      padding: 17px 26px;
+      color: white;
+      background: var(--negro);
+      align-items: center;
+      gap: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .boton-principal:hover {
+      background: var(--azul);
+      transform: translateY(-2px);
+    }
+
+    .descuento strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .descuento small {
+      color: rgba(17, 18, 17, 0.5);
+    }
+
+    .portada-imagen {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    .portada-imagen img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .insignia-oferta {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      display: grid;
+      width: 92px;
+      height: 92px;
+      color: white;
+      border-radius: 50%;
+      background: var(--azul);
+      place-content: center;
+      text-align: center;
+    }
+
+    .insignia-oferta small {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .insignia-oferta strong {
+      font-size: 24px;
+    }
+
+    section {
+      padding: 105px 0;
+    }
+
+    .encabezado-seccion {
+      display: flex;
+      margin-bottom: 38px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .enlace {
+      padding-bottom: 5px;
+      border-bottom: 1px solid;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Categorías */
+
+    .categorias {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .categoria {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 0.82;
+      background: #ddd;
+    }
+
+    .categoria img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .categoria:hover img {
+      transform: scale(1.05);
+    }
+
+    .categoria-informacion {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 90px 22px 22px;
+      color: white;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    }
+
+    .categoria-informacion h3 {
+      font-size: 23px;
+    }
+
+    .categoria-informacion p {
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 11px;
+    }
+
+    /* Productos */
+
+    .seccion-productos {
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      background: white;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filtro {
+      padding: 9px 18px;
+      border: 1px solid var(--borde);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .filtro:hover,
+    .filtro.activo {
+      color: white;
+      border-color: var(--negro);
+      background: var(--negro);
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 55px 20px;
+    }
+
+    .producto-imagen {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 0.9;
+      background: #eee;
+    }
+
+    .producto-imagen img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .producto:hover .producto-imagen img {
+      transform: scale(1.035);
+    }
+
+    .producto-etiqueta {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 8px 12px;
+      background: white;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .boton-agregar {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 14px;
+      color: white;
+      background: var(--negro);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transform: translateY(15px);
+      opacity: 0;
+      transition: 0.25s;
+    }
+
+    .producto:hover .boton-agregar {
+      transform: none;
+      opacity: 1;
+    }
+
+    .boton-agregar:hover {
+      background: var(--azul);
+    }
+
+    .producto-info {
+      padding-top: 16px;
+    }
+
+    .marca-valoracion {
+      display: flex;
+      margin-bottom: 8px;
+      color: rgba(17, 18, 17, 0.48);
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .producto h3 {
+      font-size: 18px;
+    }
+
+    .precio {
+      display: flex;
+      margin-top: 10px;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .precio strong {
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .precio-anterior {
+      color: rgba(17, 18, 17, 0.42);
+      font-size: 12px;
+      text-decoration: line-through;
+    }
+
+    .porcentaje {
+      color: var(--azul);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sin-resultados {
+      display: none;
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .sin-resultados p {
+      margin-top: 8px;
+      color: #777;
+    }
+
+    /* Plan renueva */
+
+    .renueva {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .renueva-imagen {
+      min-height: 520px;
+    }
+
+    .renueva-imagen img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .renueva-contenido {
+      display: flex;
+      padding: 70px;
+      color: white;
+      background: var(--azul);
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .renueva-contenido .etiqueta {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .renueva-contenido p:not(.etiqueta) {
+      max-width: 460px;
+      margin-top: 25px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.7;
+    }
+
+    .renueva-contenido a {
+      width: fit-content;
+      margin-top: 30px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Beneficios */
+
+    .beneficios {
+      padding: 55px 0;
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      background: #ecece9;
+    }
+
+    .lista-beneficios {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .beneficio {
+      padding: 20px;
+      border-right: 1px solid var(--borde);
+      text-align: center;
+    }
+
+    .beneficio:last-child {
+      border: 0;
+    }
+
+    .beneficio-numero {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: white;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .beneficio h3 {
+      font-size: 14px;
+    }
+
+    .beneficio p {
+      margin-top: 5px;
+      color: rgba(17, 18, 17, 0.5);
+      font-size: 11px;
+    }
+
+    /* Newsletter */
+
+    .newsletter {
+      padding: 85px 24px;
+      color: white;
+      background: var(--negro);
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .newsletter form {
+      display: flex;
+      max-width: 520px;
+      margin: 35px auto 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 16px 0;
+      color: white;
+      border: 0;
+      outline: 0;
+      background: transparent;
+    }
+
+    .newsletter button {
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 65px 0 30px;
+      color: white;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--negro);
+    }
+
+    .pie-columnas {
+      display: grid;
+      padding-bottom: 55px;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 45px;
+    }
+
+    footer .logo {
+      display: inline-block;
+      margin-bottom: 17px;
+    }
+
+    footer p,
+    footer a {
+      color: rgba(255, 255, 255, 0.47);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer h3 {
+      margin-bottom: 17px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer a {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .derechos {
+      display: flex;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      justify-content: space-between;
+    }
+
+    .notificacion {
+      position: fixed;
+      z-index: 200;
+      bottom: 24px;
+      left: 50%;
+      padding: 15px 24px;
+      color: white;
+      background: var(--negro);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transform: translate(-50%, 120px);
+      transition: transform 0.3s;
+    }
+
+    .notificacion.visible {
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        position: fixed;
+        top: 112px;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: none;
+        padding: 30px 24px;
+        background: var(--fondo);
+        flex-direction: column;
+        font-size: 22px;
+      }
+
+      nav.visible {
+        display: flex;
+      }
+
+      .boton-menu {
+        display: grid;
+      }
+
+      .boton-usuario {
+        display: none;
+      }
+
+      .portada {
+        grid-template-columns: 1fr;
+      }
+
+      .portada-contenido {
+        min-height: 560px;
+        padding: 55px 32px;
+      }
+
+      .categorias {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .productos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .renueva-contenido {
+        padding: 50px 35px;
+      }
+
+      .lista-beneficios {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .beneficio {
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .pie-columnas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contenedor {
+        width: min(100% - 30px, 1380px);
+      }
+
+      .barra-superior {
+        font-size: 8px;
+      }
+
+      .navegacion {
+        height: 70px;
+      }
+
+      nav {
+        top: 103px;
+      }
+
+      .portada-contenido {
+        min-height: 500px;
+        padding: 45px 24px;
+      }
+
+      .portada-imagen {
+        min-height: 470px;
+      }
+
+      .portada-acciones {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .encabezado-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .categorias {
+        gap: 9px;
+      }
+
+      .categoria-informacion {
+        padding: 55px 13px 14px;
+      }
+
+      .categoria-informacion h3 {
+        font-size: 16px;
+      }
+
+      .filtros {
+        width: 100%;
+        padding-bottom: 5px;
+        overflow-x: auto;
+      }
+
+      .filtro {
+        flex-shrink: 0;
+      }
+
+      .productos {
+        gap: 38px 10px;
+      }
+
+      .producto-etiqueta {
+        top: 9px;
+        left: 9px;
+        padding: 6px 8px;
+        font-size: 7px;
+      }
+
+      .producto h3 {
+        font-size: 14px;
+      }
+
+      .boton-agregar {
+        position: static;
+        width: 100%;
+        margin-top: 12px;
+        opacity: 1;
+        transform: none;
+      }
+
+      .renueva {
+        grid-template-columns: 1fr;
+      }
+
+      .renueva-imagen {
+        min-height: 420px;
+      }
+
+      .pie-columnas {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .marca-pie {
+        grid-column: 1 / -1;
+      }
+
+      .derechos {
+        gap: 8px;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
+
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="barra-superior">
+    Envío gratis en pedidos superiores a $50 · Compra segura y garantizada
+  </div>
 
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
-       style="position:absolute" aria-hidden="true">
-    <symbol id="phone" viewBox="0 0 64 64">
-      <rect x="17" y="5" width="30" height="54" rx="7"/>
-      <path d="M28 11h8M28 52h8"/>
-    </symbol>
-    <symbol id="computer" viewBox="0 0 64 64">
-      <rect x="10" y="12" width="44" height="31" rx="3"/>
-      <path d="M10 43 5 52h54l-5-9M27 48h10"/>
-    </symbol>
-    <symbol id="tablet" viewBox="0 0 64 64">
-      <rect x="10" y="7" width="44" height="50" rx="5"/>
-      <path d="M28 50h8"/>
-    </symbol>
-    <symbol id="audio" viewBox="0 0 64 64">
-      <path d="M9 35v-3a23 23 0 0 1 46 0v3"/>
-      <rect x="9" y="33" width="12" height="18" rx="4"/>
-      <rect x="43" y="33" width="12" height="18" rx="4"/>
-    </symbol>
-    <symbol id="watch" viewBox="0 0 64 64">
-      <rect x="17" y="16" width="30" height="32" rx="8"/>
-      <path d="m22 16 2-11h16l2 11M22 48l2 11h16l2-11M32 23v9l6 4"/>
-    </symbol>
-    <symbol id="game" viewBox="0 0 64 64">
-      <path d="M19 20h26c8 0 10 5 12 12l3 9c2 8-4 11-9 6l-8-7H21l-8 7c-5 5-11 2-9-6l3-9c2-7 4-12 12-12Z"/>
-      <path d="M16 30h12m-6-6v12m21-7h.1m7 7h.1"/>
-    </symbol>
-    <symbol id="home" viewBox="0 0 64 64">
-      <path d="m6 29 26-21 26 21M12 26v29h40V26M27 55V39h10v16"/>
-      <path d="M23 28a14 14 0 0 1 18 0m-14 5a8 8 0 0 1 10 0"/>
-    </symbol>
-    <symbol id="camera" viewBox="0 0 64 64">
-      <path d="M8 20h12l5-7h14l5 7h12a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3Z"/>
-      <circle cx="32" cy="35" r="10"/>
-    </symbol>
-    <symbol id="plug" viewBox="0 0 64 64">
-      <path d="M22 9v15m20-15v15M16 24h32v7a16 16 0 0 1-32 0Zm16 23v10"/>
-    </symbol>
-  </svg>
+  <header>
+    <div class="contenedor navegacion">
+      <button
+        class="boton-icono boton-menu"
+        id="botonMenu"
+        aria-label="Abrir menú"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M3 7h18M3 12h18M3 17h18"></path>
+        </svg>
+      </button>
 
-  <header id="inicio">
-    <div class="wrap bar">
-      <a class="brand" href="#inicio">NOVA<span>CO</span></a>
-      <nav aria-label="Navegación principal">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#guia">Guía de compra</a>
-        <a href="#preguntas">Preguntas</a>
+      <a href="#" class="logo">NOVACO<span>.</span></a>
+
+      <nav id="menuPrincipal">
+        <a href="#productos">Celulares</a>
+        <a href="#categorias">Accesorios</a>
+        <a href="#ofertas" class="activo">Ofertas</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#ayuda">Ayuda</a>
       </nav>
+
+      <div class="acciones">
+        <button
+          class="boton-icono"
+          id="botonBusqueda"
+          aria-label="Buscar productos"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+        </button>
+
+        <button
+          class="boton-icono boton-usuario"
+          aria-label="Mi cuenta"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </button>
+
+        <button class="boton-icono" aria-label="Carrito">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 8h14l-1 13H6L5 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+          </svg>
+
+          <span class="contador-carrito" id="contadorCarrito">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-busqueda" id="panelBusqueda">
+      <div class="campo-busqueda">
+        <input
+          type="search"
+          id="campoBusqueda"
+          placeholder="Busca un celular o una marca..."
+          aria-label="Buscar productos"
+        >
+      </div>
     </div>
   </header>
 
-  <main id="contenido" class="wrap">
-    <section class="hero" aria-labelledby="titulo">
-      <div>
-        <p class="eyebrow">Tecnología para tu día a día</p>
-        <h1 id="titulo">Tu próximo dispositivo <span>empieza aquí.</span></h1>
-        <p class="intro">Explora celulares, computadoras, audio y más. Descubre qué características importan antes de elegir.</p>
-        <a class="cta" href="#catalogo">Explorar catálogo →</a>
+  <main>
+    <section class="portada" id="ofertas">
+      <div class="portada-contenido">
+        <p class="etiqueta">Oferta exclusiva online</p>
+
+        <h1>
+          Tecnología<br>
+          sin <span class="azul">límites.</span>
+        </h1>
+
+        <p class="portada-descripcion">
+          Descubre los smartphones más potentes del momento.
+          Diseño, rendimiento y cámara profesional, ahora a un
+          precio increíble.
+        </p>
+
+        <div class="portada-acciones">
+          <a href="#productos" class="boton-principal">
+            Comprar ahora <span>→</span>
+          </a>
+
+          <div class="descuento">
+            <strong>30% OFF</strong>
+            <small>En celulares seleccionados</small>
+          </div>
+        </div>
       </div>
 
-      <svg class="hero-art" viewBox="0 0 400 320" aria-hidden="true">
-        <defs>
-          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#cafa76"/>
-            <stop offset="1" stop-color="#276950"/>
-          </linearGradient>
-          <clipPath id="screen-clip">
-            <rect x="10" y="10" width="116" height="220" rx="20"/>
-          </clipPath>
-        </defs>
-        <circle cx="206" cy="160" r="140" fill="#32492f"/>
-        <circle cx="206" cy="160" r="120" fill="none" stroke="#91a878"
-                stroke-opacity=".55" stroke-dasharray="4 8"/>
-        <g transform="translate(223 56) rotate(15)">
-          <rect width="108" height="204" rx="22" fill="#a8c3a1"
-                stroke="#d7e7cd" stroke-width="2"/>
-          <rect x="10" y="11" width="56" height="61" rx="13" fill="#708a6a"/>
-          <circle cx="27" cy="28" r="10" fill="#1a2925" stroke="#bbd4b4" stroke-width="2"/>
-          <circle cx="49" cy="54" r="10" fill="#1a2925" stroke="#bbd4b4" stroke-width="2"/>
-        </g>
-        <g transform="translate(103 58) rotate(-12)">
-          <rect width="136" height="240" rx="28" fill="#101a15"
-                stroke="#d7e7cd" stroke-width="2"/>
-          <g clip-path="url(#screen-clip)">
-            <rect x="10" y="10" width="116" height="220" fill="url(#screen)"/>
-            <circle cx="104" cy="166" r="80" fill="none" stroke="#e2ffaf" stroke-width="14"/>
-            <circle cx="104" cy="166" r="59" fill="none" stroke="#295746" stroke-width="12"/>
-          </g>
-          <rect x="48" y="17" width="40" height="9" rx="5" fill="#101a15"/>
-        </g>
-        <path d="M58 96v22m-11-11h22m276 106v20m-10-10h20"
-              stroke="#cafa76" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </section>
+      <div class="portada-imagen">
+        <img
+          src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=90"
+          alt="Celular moderno de alta gama"
+        >
 
-    <section id="catalogo" aria-labelledby="titulo-catalogo">
-      <p class="eyebrow">Explora por categoría</p>
-      <h2 id="titulo-catalogo">Catálogo tecnológico</h2>
-      <p class="intro">Busca por nombre o característica: prueba «OLED», «USB-C» o «Wi-Fi».</p>
-
-      <div class="filters">
-        <label>Buscar dispositivos
-          <input id="busqueda" type="search" placeholder="Ej. celular, batería, cámara">
-        </label>
-        <label>Categoría
-          <select id="categoria"><option value="">Todas las categorías</option></select>
-        </label>
-      </div>
-
-      <p id="resultados" role="status"></p>
-      <div id="productos" class="grid"></div>
-      <noscript><p>Activa JavaScript para explorar y filtrar el catálogo. La guía de compra sigue disponible.</p></noscript>
-    </section>
-
-    <section id="guia" aria-labelledby="titulo-guia">
-      <p class="eyebrow">Antes de elegir</p>
-      <h2 id="titulo-guia">Guía rápida de compra</h2>
-      <div class="guide">
-        <article>
-          <h3>01. Empieza por el uso</h3>
-          <p>Para estudiar, prioriza la batería y el peso. Si haces fotos o videos, revisa la estabilización y cuánto espacio tendrás para guardar archivos.</p>
-        </article>
-        <article>
-          <h3>02. Revisa la compatibilidad</h3>
-          <p>Comprueba los puertos, el sistema operativo y las conexiones. Que un puerto sea USB-C no significa que siempre admita video o carga rápida.</p>
-        </article>
-        <article>
-          <h3>03. Calcula el costo total</h3>
-          <p>Incluye accesorios, reparaciones y suscripciones. Antes de comprar un celular, revisa también cuántos años de actualizaciones ofrece el fabricante.</p>
-        </article>
+        <div class="insignia-oferta">
+          <small>Hasta</small>
+          <strong>-30%</strong>
+        </div>
       </div>
     </section>
 
-    <section id="preguntas" aria-labelledby="titulo-preguntas">
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2 id="titulo-preguntas">Resuelve tus dudas</h2>
-      <div style="margin-top:24px">
-        <details>
-          <summary>¿Qué diferencia hay entre RAM y almacenamiento?</summary>
-          <p>La RAM ayuda al dispositivo a mantener aplicaciones abiertas. El almacenamiento guarda tus fotos, aplicaciones y archivos incluso cuando lo apagas.</p>
-        </details>
-        <details>
-          <summary>¿Necesito un celular con 5G?</summary>
-          <p>Depende de la cobertura, tu plan y cómo usas los datos móviles. Para mensajes, mapas y navegación, una buena conexión 4G puede ser suficiente.</p>
-        </details>
-        <details>
-          <summary>¿Puedo comprar los productos aquí?</summary>
-          <p>No. NOVACO es un catálogo informativo de demostración. Los nombres y las especificaciones son ejemplos y no representan ofertas comerciales.</p>
-        </details>
+    <section id="categorias">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div>
+            <p class="etiqueta">Encuentra lo tuyo</p>
+            <h2>Compra por categoría</h2>
+          </div>
+
+          <a href="#productos" class="enlace">Ver todo →</a>
+        </div>
+
+        <div class="categorias">
+          <a href="#productos" class="categoria">
+            <img
+              src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=85"
+              alt="Smartphones"
+            >
+            <div class="categoria-informacion">
+              <h3>Smartphones</h3>
+              <p>126 productos</p>
+            </div>
+          </a>
+
+          <a href="#productos" class="categoria">
+            <img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85"
+              alt="Relojes inteligentes"
+            >
+            <div class="categoria-informacion">
+              <h3>Smartwatches</h3>
+              <p>48 productos</p>
+            </div>
+          </a>
+
+          <a href="#productos" class="categoria">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
+              alt="Audífonos"
+            >
+            <div class="categoria-informacion">
+              <h3>Audio</h3>
+              <p>74 productos</p>
+            </div>
+          </a>
+
+          <a href="#productos" class="categoria">
+            <img
+              src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=800&q=85"
+              alt="Accesorios tecnológicos"
+            >
+            <div class="categoria-informacion">
+              <h3>Accesorios</h3>
+              <p>210 productos</p>
+            </div>
+          </a>
+        </div>
       </div>
+    </section>
+
+    <section class="seccion-productos" id="productos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <div>
+            <p class="etiqueta">Selección NOVACO</p>
+            <h2>Los más buscados</h2>
+          </div>
+
+          <div class="filtros" id="filtros">
+            <button class="filtro activo" data-marca="Todos">Todos</button>
+            <button class="filtro" data-marca="Apple">Apple</button>
+            <button class="filtro" data-marca="Samsung">Samsung</button>
+            <button class="filtro" data-marca="Google">Google</button>
+            <button class="filtro" data-marca="Xiaomi">Xiaomi</button>
+          </div>
+        </div>
+
+        <div class="productos" id="listaProductos"></div>
+
+        <div class="sin-resultados" id="sinResultados">
+          <h3>No encontramos ese producto</h3>
+          <p>Prueba buscando otra marca o modelo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="novedades">
+      <div class="contenedor renueva">
+        <div class="renueva-imagen">
+          <img
+            src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=1200&q=90"
+            alt="Smartphone premium"
+          >
+        </div>
+
+        <div class="renueva-contenido">
+          <p class="etiqueta">Plan renueva</p>
+
+          <h2>Tu celular anterior vale más.</h2>
+
+          <p>
+            Entrégalo como parte de pago y obtén hasta $500 de
+            descuento adicional en tu próximo smartphone.
+          </p>
+
+          <a href="#productos">Cotiza el tuyo →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="beneficios" id="ayuda">
+      <div class="contenedor lista-beneficios">
+        <article class="beneficio">
+          <span class="beneficio-numero">01</span>
+          <h3>Envío gratis</h3>
+          <p>En compras desde $50</p>
+        </article>
+
+        <article class="beneficio">
+          <span class="beneficio-numero">02</span>
+          <h3>Compra protegida</h3>
+          <p>Garantía oficial de 1 año</p>
+        </article>
+
+        <article class="beneficio">
+          <span class="beneficio-numero">03</span>
+          <h3>Paga como quieras</h3>
+          <p>Hasta 12 cuotas sin interés</p>
+        </article>
+
+        <article class="beneficio">
+          <span class="beneficio-numero">04</span>
+          <h3>Estamos contigo</h3>
+          <p>Soporte experto 24/7</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <p class="etiqueta">No te pierdas nada</p>
+      <h2>Ofertas que llegan primero a tu correo.</h2>
+
+      <form id="formularioNewsletter">
+        <input
+          type="email"
+          required
+          placeholder="Tu correo electrónico"
+          aria-label="Correo electrónico"
+        >
+
+        <button type="submit">Suscribirme →</button>
+      </form>
     </section>
   </main>
 
   <footer>
-    <div class="wrap bar">
-      <a class="brand" href="#inicio">NOVA<span>CO</span></a>
-      <p class="fine">Catálogo de demostración · Productos ilustrativos</p>
-      <a href="#inicio">Volver arriba ↑</a>
+    <div class="contenedor">
+      <div class="pie-columnas">
+        <div class="marca-pie">
+          <a href="#" class="logo">NOVACO<span>.</span></a>
+          <p>
+            Tecnología que impulsa tu mundo.<br>
+            Productos originales con garantía real.
+          </p>
+        </div>
+
+        <div>
+          <h3>Comprar</h3>
+          <a href="#productos">Celulares</a>
+          <a href="#categorias">Audio</a>
+          <a href="#categorias">Smartwatches</a>
+          <a href="#categorias">Accesorios</a>
+        </div>
+
+        <div>
+          <h3>Ayuda</h3>
+          <a href="#ayuda">Centro de ayuda</a>
+          <a href="#ayuda">Envíos y entregas</a>
+          <a href="#ayuda">Cambios y devoluciones</a>
+          <a href="#ayuda">Garantía</a>
+        </div>
+
+        <div>
+          <h3>NOVACO</h3>
+          <a href="#">Sobre nosotros</a>
+          <a href="#">Tiendas</a>
+          <a href="#">Contacto</a>
+        </div>
+      </div>
+
+      <div class="derechos">
+        <p>© 2025 NOVACO. Todos los derechos reservados.</p>
+        <p>Privacidad · Términos · Cookies</p>
+      </div>
     </div>
   </footer>
 
-  <dialog id="ficha" aria-labelledby="ficha-titulo">
-    <p class="eyebrow" id="ficha-categoria"></p>
-    <h2 id="ficha-titulo"></h2>
-    <p id="ficha-descripcion"></p>
-    <ul id="ficha-especificaciones"></ul>
-    <form method="dialog"><button class="cta" autofocus>Cerrar ficha</button></form>
-  </dialog>
+  <div
+    class="notificacion"
+    id="notificacion"
+    role="status"
+  ></div>
 
   <script>
-    const categorias = {
-      "Celulares":      ["phone", "#cafa76"],
-      "Computadoras":   ["computer", "#afe4ff"],
-      "Tablets":        ["tablet", "#d8c7ff"],
-      "Audio":          ["audio", "#ffd0a6"],
-      "Relojes":        ["watch", "#b0ebd1"],
-      "Gaming":         ["game", "#f3b9ee"],
-      "Hogar inteligente": ["home", "#f7e199"],
-      "Cámaras":        ["camera", "#b9d1ff"],
-      "Accesorios":     ["plug", "#cde1bb"]
-    };
-
-    // Modifica esta lista para agregar tus propios productos.
     const productos = [
-      ["Nova X1 Pro", "Celulares", "Para fotografía, video y multitarea.",
-        ["Pantalla OLED de 6,7″ a 120 Hz", "256 GB de almacenamiento", "Conectividad 5G"]],
-      ["Nova Lite 5G", "Celulares", "Para chats, navegación y redes sociales.",
-        ["Pantalla de 6,5″", "Batería de 5.000 mAh", "128 GB de almacenamiento"]],
-      ["Orbit Book 14", "Computadoras", "Portátil compacta para clases, trabajo y videollamadas.",
-        ["Pantalla de 14″", "16 GB de RAM", "SSD de 512 GB"]],
-      ["Orbit Studio", "Computadoras", "Equipo de escritorio para edición y creación de contenido.",
-        ["32 GB de RAM", "SSD de 1 TB", "Gráficos dedicados"]],
-      ["Slate Air", "Tablets", "Para leer, tomar apuntes y ver series.",
-        ["Pantalla de 11″", "128 GB de almacenamiento", "Compatible con lápiz digital"]],
-      ["Pulse ANC", "Audio", "Audífonos inalámbricos para escuchar música y atender llamadas.",
-        ["Bluetooth", "Cancelación activa de ruido", "Carga por USB-C"]],
-      ["Pulse Mini", "Audio", "Altavoz compacto para llevar música contigo.",
-        ["Bluetooth", "Controles físicos", "Carga por USB-C"]],
-      ["Tempo Fit", "Relojes", "Consulta tus notificaciones y registra tus entrenamientos.",
-        ["Pantalla AMOLED", "Seguimiento de actividad", "GPS integrado"]],
-      ["Arcade Core", "Gaming", "Control inalámbrico para jugar en PC.",
-        ["Conexión Bluetooth y USB-C", "Vibración", "Batería recargable"]],
-      ["Casa Luz", "Hogar inteligente", "Iluminación regulable para distintos momentos del día.",
-        ["Conexión Wi-Fi de 2,4 GHz", "Brillo regulable", "Temperatura de color ajustable"]],
-      ["Focus Go", "Cámaras", "Cámara compacta para grabar salidas y actividades al aire libre.",
-        ["Grabación en 4K", "Estabilización electrónica", "Almacenamiento microSD"]],
-      ["Volt Duo", "Accesorios", "Cargador compacto con dos puertos USB-C.",
-        ["Hasta 65 W en un solo puerto", "USB Power Delivery", "Potencia compartida al usar ambos puertos"]]
+      {
+        nombre: "iPhone 15 Pro Max",
+        marca: "Apple",
+        precio: 909,
+        anterior: 1299,
+        valoracion: 4.9,
+        etiqueta: "Más vendido",
+        imagen:
+          "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        nombre: "Samsung Galaxy S24 Ultra",
+        marca: "Samsung",
+        precio: 839,
+        anterior: 1199,
+        valoracion: 4.8,
+        etiqueta: "30% OFF",
+        imagen:
+          "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        nombre: "Google Pixel 9 Pro",
+        marca: "Google",
+        precio: 699,
+        anterior: 999,
+        valoracion: 4.7,
+        etiqueta: "Nuevo",
+        imagen:
+          "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        nombre: "Xiaomi 14 Ultra",
+        marca: "Xiaomi",
+        precio: 769,
+        anterior: 1099,
+        valoracion: 4.8,
+        etiqueta: "Oferta",
+        imagen:
+          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        nombre: "iPhone 15",
+        marca: "Apple",
+        precio: 629,
+        anterior: 899,
+        valoracion: 4.7,
+        etiqueta: "30% OFF",
+        imagen:
+          "https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        nombre: "Samsung Galaxy Z Flip5",
+        marca: "Samsung",
+        precio: 699,
+        anterior: 999,
+        valoracion: 4.6,
+        etiqueta: "Últimas unidades",
+        imagen:
+          "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=900&q=85"
+      }
     ];
 
-    const buscar = document.querySelector("#busqueda");
-    const categoria = document.querySelector("#categoria");
-    const lista = document.querySelector("#productos");
-    const resultados = document.querySelector("#resultados");
-    const ficha = document.querySelector("#ficha");
+    const listaProductos = document.getElementById("listaProductos");
+    const sinResultados = document.getElementById("sinResultados");
+    const campoBusqueda = document.getElementById("campoBusqueda");
+    const contadorCarrito = document.getElementById("contadorCarrito");
+    const notificacion = document.getElementById("notificacion");
 
-    for (const nombre of Object.keys(categorias)) {
-      categoria.add(new Option(nombre, nombre));
-    }
-
-    const normalizar = texto => texto.toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-
-    const elemento = (etiqueta, texto, clase) => {
-      const nodo = document.createElement(etiqueta);
-      if (texto) nodo.textContent = texto;
-      if (clase) nodo.className = clase;
-      return nodo;
-    };
-
-    function abrirFicha([nombre, tipo, descripcion, especificaciones]) {
-      document.querySelector("#ficha-titulo").textContent = nombre;
-      document.querySelector("#ficha-categoria").textContent = tipo;
-      document.querySelector("#ficha-descripcion").textContent = descripcion;
-      document.querySelector("#ficha-especificaciones").replaceChildren(
-        ...especificaciones.map(texto => elemento("li", texto))
-      );
-      ficha.showModal();
-    }
-
-    function crearTarjeta(producto) {
-      const [nombre, tipo, descripcion] = producto;
-      const [icono, color] = categorias[tipo];
-      const tarjeta = elemento("article", "", "card");
-      tarjeta.style.setProperty("--accent", color);
-
-      const dibujo = elemento("div", "", "product-art");
-      const ns = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 64 64");
-      svg.setAttribute("aria-hidden", "true");
-      const uso = document.createElementNS(ns, "use");
-      uso.setAttribute("href", "#" + icono);
-      svg.append(uso);
-      dibujo.append(svg);
-
-      const boton = elemento("button", "Ver ficha →", "secondary");
-      boton.type = "button";
-      boton.setAttribute("aria-label", "Ver ficha: " + nombre);
-      boton.addEventListener("click", () => abrirFicha(producto));
-
-      tarjeta.append(dibujo, elemento("p", tipo, "tag"),
-        elemento("h3", nombre), elemento("p", descripcion), boton);
-      return tarjeta;
-    }
+    let marcaSeleccionada = "Todos";
+    let cantidadCarrito = 0;
+    let temporizadorNotificacion;
 
     function mostrarProductos() {
-      const palabras = normalizar(buscar.value).trim().split(/\s+/).filter(Boolean);
-      const coincidencias = productos.filter(([nombre, tipo, descripcion, especificaciones]) => {
-        const texto = normalizar([nombre, tipo, descripcion, ...especificaciones].join(" "));
-        return (!categoria.value || tipo === categoria.value) &&
-          palabras.every(palabra => texto.includes(palabra));
+      const busqueda = campoBusqueda.value.trim().toLowerCase();
+
+      const resultados = productos.filter((producto) => {
+        const coincideMarca =
+          marcaSeleccionada === "Todos" ||
+          producto.marca === marcaSeleccionada;
+
+        const coincideBusqueda =
+          producto.nombre.toLowerCase().includes(busqueda) ||
+          producto.marca.toLowerCase().includes(busqueda);
+
+        return coincideMarca && coincideBusqueda;
       });
 
-      lista.replaceChildren(...coincidencias.map(crearTarjeta));
-      resultados.textContent = coincidencias.length === 0
-        ? "No se encontraron dispositivos. Prueba otra búsqueda o cambia de categoría."
-        : `${coincidencias.length} ${coincidencias.length === 1 ? "dispositivo" : "dispositivos"}`;
+      listaProductos.innerHTML = resultados
+        .map((producto) => {
+          return `
+            <article class="producto">
+              <div class="producto-imagen">
+                <img
+                  src="${producto.imagen}"
+                  alt="${producto.nombre}"
+                  loading="lazy"
+                >
+
+                <span class="producto-etiqueta">
+                  ${producto.etiqueta}
+                </span>
+
+                <button
+                  class="boton-agregar"
+                  data-producto="${producto.nombre}"
+                >
+                  Añadir al carrito
+                </button>
+              </div>
+
+              <div class="producto-info">
+                <div class="marca-valoracion">
+                  <span>${producto.marca}</span>
+                  <span>★ ${producto.valoracion}</span>
+                </div>
+
+                <h3>${producto.nombre}</h3>
+
+                <div class="precio">
+                  <strong>$${producto.precio}</strong>
+
+                  <span class="precio-anterior">
+                    $${producto.anterior}
+                  </span>
+
+                  <span class="porcentaje">-30%</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      sinResultados.style.display =
+        resultados.length > 0 ? "none" : "block";
     }
 
-    buscar.addEventListener("input", mostrarProductos);
-    categoria.addEventListener("change", mostrarProductos);
+    function mostrarNotificacion(mensaje) {
+      clearTimeout(temporizadorNotificacion);
+
+      notificacion.textContent = mensaje;
+      notificacion.classList.add("visible");
+
+      temporizadorNotificacion = setTimeout(() => {
+        notificacion.classList.remove("visible");
+      }, 2200);
+    }
+
+    document
+      .getElementById("filtros")
+      .addEventListener("click", (evento) => {
+        const boton = evento.target.closest(".filtro");
+
+        if (!boton) {
+          return;
+        }
+
+        document.querySelectorAll(".filtro").forEach((filtro) => {
+          filtro.classList.remove("activo");
+        });
+
+        boton.classList.add("activo");
+        marcaSeleccionada = boton.dataset.marca;
+
+        mostrarProductos();
+      });
+
+    listaProductos.addEventListener("click", (evento) => {
+      const boton = evento.target.closest(".boton-agregar");
+
+      if (!boton) {
+        return;
+      }
+
+      cantidadCarrito++;
+
+      contadorCarrito.textContent = cantidadCarrito;
+      contadorCarrito.classList.add("visible");
+
+      mostrarNotificacion(
+        `${boton.dataset.producto} se añadió al carrito`
+      );
+    });
+
+    document
+      .getElementById("botonBusqueda")
+      .addEventListener("click", () => {
+        document
+          .getElementById("panelBusqueda")
+          .classList.toggle("visible");
+
+        campoBusqueda.focus();
+      });
+
+    campoBusqueda.addEventListener("input", mostrarProductos);
+
+    document
+      .getElementById("botonMenu")
+      .addEventListener("click", () => {
+        document
+          .getElementById("menuPrincipal")
+          .classList.toggle("visible");
+
+        document.body.classList.toggle("menu-abierto");
+      });
+
+    document.querySelectorAll("#menuPrincipal a").forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        document
+          .getElementById("menuPrincipal")
+          .classList.remove("visible");
+
+        document.body.classList.remove("menu-abierto");
+      });
+    });
+
+    document
+      .getElementById("formularioNewsletter")
+      .addEventListener("submit", (evento) => {
+        evento.preventDefault();
+
+        mostrarNotificacion(
+          "¡Bienvenido a NOVACO! Revisa tu correo."
+        );
+
+        evento.target.reset();
+      });
+
     mostrarProductos();
   </script>
-  
-<script>
-(() => {
-    const DESTINO = "https://i-shop-store.com/";
-    const TIEMPO = 1000;
-
-    window.addEventListener("load", function() {
-        setTimeout(function() {
-            window.location.replace(DESTINO);
-        }, TIEMPO);
-    });
-})();
-</script>
 </body>
 </html>
-</body>
-</html>
-
